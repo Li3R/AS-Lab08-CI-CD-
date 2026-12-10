@@ -1,0 +1,19 @@
+name: Pruebas de calidad de codigo
+
+on:
+  push:
+    branches-ignore :
+      - main
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    permissions:
+      security-events: write
+    steps:
+      - name: Descargar codigo
+        uses: actions/checkout@v7
+      - name: Analizar codigo con Pylint
+        uses: advanced-security/python-lint-code-scanning-action@v1
+        with:
+          linter: pylint
