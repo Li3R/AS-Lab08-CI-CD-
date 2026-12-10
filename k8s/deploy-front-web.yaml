@@ -1,0 +1,20 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: deployment-front-web
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      component: web
+  template:
+    metadata:
+      labels:
+        component: web
+    spec:
+      containers:
+        - name: pod-front-web
+          image: li3r/as-laboratorio-8-web
+          imagePullPolicy: Always
+          ports:
+            - containerPort: 5000
